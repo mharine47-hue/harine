@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Page Haven</title>
+    
+    <style>
+
+        body {
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('backgroundbg.image (2).jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #white;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+
+        header {
+            background-color: #808080; 
+            color: #222222;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 3.2rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        nav table {
+            margin: 15px auto 0 auto;
+        }
+
+        nav td {
+            padding: 10px 20px;
+        }
+
+        nav a {
+            color: blue;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: blue;
+        }
+
+
+        .page-section {
+            display: none; 
+        }
+        
+        .page-section.active-page {
+            display: block; 
+        }
+
+
+        .welcome-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-section h2 {
+            color: #f39c12;
+            font-size: 2.5rem;
+            margin: 5px 0;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+        }
+
+        .welcome-section h3 {
+            color: #f1f2f6;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+        }
+
+        .welcome-section .highlight {
+            color: #f1c40f;
+            font-size: 1.8rem;
+            margin-top: 15px;
+            font-weight: bold;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+        }
+
+        .hero-img {
+            max-width: 100%;
+            width: 450px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            margin: 25px 0;
+        }
+
+
+        #status-banner {
+            background-color:white;
+            color: black;
+            text-align: center;
+            padding: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .library-section h2, .shelf-title {
+            border-bottom: 2px solid #ff6f00;
+            padding-bottom: 5px;
+            color: #F3E4F5;
+            margin-top: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+
+        .book-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center; 
+            margin-top: 20px;
+        }
+
+        .book-card {
+            background: white;
+            color: #800000; 
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            width: 220px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .book-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 8px 0 4px 0;
+        }
+
+        .book-author {
+            font-style: italic;
+            color: #CCCCFF;
+            margin: 0;
+        }
+
+        .senior-corner .book-card {
+            background-color:#CCCCFF;
+            font-size: 18px; 
+        }
+
+        .kids-corner .book-card {
+            background-color: #FFFFCC; 
+            border: 2px dashed #ffb300;
+        }
+
+        .form-section {
+            background: white;
+            color: #8467D7;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .form-section h2 {
+            margin-top: 0;
+            background"white;
+            color: #CCFFFF;
+            border-bottom: 2px solid #ff6f00;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: blue;
+            color: green;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color:black;
+        }
+
+        footer {
+            text-align: center;
+            background-color:white;
+            padding: 25px;
+            margin-top: 60px;
+            background: rgba(0, 0, 0, 0.85);
+            font-size: 0.95rem;
+		color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BOOK PAGE HAVEN</h1>
+        <nav>
+            <table>
+                <tr>
+                    <td><a onclick="showPage('home-page')" id="nav-home-page" class="active">Home</a></td>
+                    <td><a onclick="showPage('browse-page')" id="nav-browse-page">Browse Library</a></td>
+                    <td><a onclick="showPage('trending-page')" id="nav-trending-page">Trending</a></td>
+                    <td><a onclick="showPage('contact-page')" id="nav-contact-page">Join / Order</a></td>
+                </tr>
+            </table>
+        </nav>
+    </header>
+
+    <div id="status-banner">You are currently Online. Books are synced!</div>
+
+    <div class="container">
+
+        <div id="home-page" class="page-section active-page">
+            <div class="welcome-section">
+                <h2>LET'S</h2>
+                <h2>READ, LEARN, LISTEN, GROW</h2>
+                <h2>EXPLORE, ENJOY, ESSENCE, ENLIGHTEN</h2>
+                <h3>[A HAVEN FOR EVERY READER]</h3>
+                <p class="highlight">[TO BECOME A BIBLIOPHILE]</p>
+                <img src="first image.html (2).jpg" alt="Book Haven Welcome Image" class="hero-img">
+            </div> 
+        </div>
+
+        <div id="browse-page" class="page-section">
+            <div class="library-section">
+                <h2>OUR LIBRARY COLLECTION</h2>
+                <div class="book-grid">
+                    <div class="book-card">
+                        <img src="images1.JFIF" alt="The Great Gatsby Cover" class="book-cover">
+                        <p class="book-title">The Great Gatsby</p>
+                        <p class="book-author">by F. Scott Fitzgerald</p>
+                    </div>
+                    <div class="book-card">
+                        <img src="images2.PNG" alt="To Kill a Mockingbird Cover" class="book-cover">
+                        <p class="book-title">To Kill a Mockingbird</p>
+                        <p class="book-author">by Harper Lee</p>
+                    </div>
+                    <div class="book-card">
+                        <img src="images3.JFIF" alt="1984 Cover" class="book-cover">
+                        <p class="book-title">1984</p>
+                        <p class="book-author">by George Orwell</p>
+                    </div>
+                    <div class="book-card">
+                        <img src="images4.JFIF" alt="The Hobbit Cover" class="book-cover">
+                        <p class="book-title">The Hobbit</p>
+                        <p class="book-author">by J.R.R. Tolkien</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="trending-page" class="page-section">
+            <h2 class="shelf-title">📚 Community Novels &amp; Stories</h2>
+            <div class="book-grid">
+                <div class="book-card">
+                    <h3>The Lost Echoes</h3>
+                    <p>by Alex Mercer</p>
+                    <small>Genre: Sci-Fi / Romance</small>
+                </div>
+                <div class="book-card">
+                    <h3>Shadows of Gold</h3>
+                    <p>by Clara Vance</p>
+                    <small>Genre: Fantasy</small>
+                </div>
+            </div>
+
+            <h2 class="shelf-title">🎨 Kids Corner (Fun &amp; Easy)</h2>
+            <div class="book-grid kids-corner">
+                <div class="book-card">
+                    <h3>The Friendly Dragon</h3>
+                    <p>Ages 4-8</p>
+                </div>
+                <div class="book-card">
+                    <h3>Adventures in Space</h3>
+                    <p>Ages 6-10</p>
+                </div>
+            </div>
+
+            <h2 class="shelf-title">👓 Senior Classics (Large Print)</h2>
+            <div class="book-grid senior-corner">
+                <div class="book-card">
+                    <h3>The Grand Chronicles</h3>
+                    <p>Historical Fiction</p>
+                    <p><strong>[Large Text Edition]</strong></p>
+                </div>
+                <div class="book-card">
+                    <h3>Gardening Secrets</h3>
+                    <p>Non-Fiction</p>
+                    <p><strong>[Large Text Edition]</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact-page" class="page-section">
+            <div class="form-section">
+                <h2>Get Your Library Membership</h2>
+                <form id="membershipForm">
+                    <div class="form-group">
+                        <label for="userName">Full Name:</label>
+                        <input type="text" id="userName" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="userAge">Age Group:</label>
+                        <select id="userAge" required>
+                            <option value="">-- Select Age Group --</option>
+                            <option value="kid">Kid (Under 12)</option>
+                            <option value="teen">Teen / Adult</option>
+                            <option value="senior">Senior (60+)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="favoriteBook">Favorite Story/Book Title:</label>
+                        <input type="text" id="favoriteBook" placeholder="e.g. The Lost Echoes">
+                    </div>
+                    <button type="submit" style=color:pink; >Submit Details</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Book Page Haven &amp; StoryHaven. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+  
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active-page'));
+
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active-page');
+            document.getElementById('nav-' + pageId).classList.add('active');
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+
+        const banner = document.getElementById('status-banner');
+
+        function updateOnlineStatus() {
+            if (navigator.onLine) {
+                banner.textContent = "🟢 You are Online. Enjoy reading!";
+                banner.style.backgroundColor = "#4caf50"; 
+            } else {
+                banner.textContent = "🔴 You are Offline. Saved stories are available!";
+                banner.style.backgroundColor = "#f44336"; 
+            }
+        }
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+
+
+        document.getElementById('membershipForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            const name = document.getElementById('userName').value;
+            const ageGroup = document.getElementById('userAge').value;
+            
+            alert(`Welcome aboard, ${name}! Your account as a "${ageGroup}" reader has been set up.`);
+            this.reset(); 
+        });
+    </script>
+</body>
+</html>
